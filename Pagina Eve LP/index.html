@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVE Online - LP Store Investment Calculator</title>
+    <link rel="stylesheet" href="eve-lp-styles.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="eve-logo"></div>
+                <h1>LP STORE CALCULATOR</h1>
+                <span class="subtitle">State Protectorate Investment Analysis</span>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link active">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-width="2"/>
+                    </svg>
+                    LP Calculator
+                </a>
+                <a href="market-browser.html" class="nav-link">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke-width="2"/>
+                    </svg>
+                    Market Browser
+                </a>
+            </nav>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Corporation</span>
+                    <span class="stat-value" id="corp-name">Loading...</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Total Offers</span>
+                    <span class="stat-value" id="total-offers">-</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- LP Store Browser -->
+        <section class="lp-store-section">
+            <div class="section-header">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 3h18v18H3z" stroke-width="2"/>
+                        <path d="M9 9h6v6H9z" stroke-width="2"/>
+                    </svg>
+                    LP Store Offers
+                </h2>
+                <div class="filters">
+                    <input type="text" id="search-offers" class="search-input" placeholder="Search items...">
+                    <select id="sort-offers" class="filter-select">
+                        <option value="lp-asc">LP Cost (Low to High)</option>
+                        <option value="lp-desc">LP Cost (High to Low)</option>
+                        <option value="isk-asc">ISK Cost (Low to High)</option>
+                        <option value="isk-desc">ISK Cost (High to Low)</option>
+                        <option value="profit-desc">Profit (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="offers-grid" id="offers-grid">
+                <!-- Offers will be loaded here -->
+            </div>
+            <div class="loading-overlay" id="loading-overlay">
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading LP Store offers...</p>
+                    <p class="loading-subtext">Fetching data from EVE Online API...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Panel -->
+        <aside class="calculator-panel" id="calculator-panel">
+            <div class="panel-header">
+                <h3>Investment Calculator</h3>
+                <button class="close-btn" id="close-calculator">&times;</button>
+            </div>
+
+            <div class="selected-item" id="selected-item">
+                <div class="item-preview">
+                    <img id="calc-item-image" src="" alt="">
+                    <div class="item-details">
+                        <h4 id="calc-item-name">Select an item</h4>
+                        <span class="item-type" id="calc-item-type"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quantity-section">
+                <label for="quantity-input">Total Items You Want</label>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem;">Enter how many items you want in total (calculator will determine packages needed)</p>
+                <div class="quantity-controls">
+                    <button class="qty-btn" data-action="subtract">-</button>
+                    <input type="number" id="quantity-input" value="20" min="1" step="1">
+                    <button class="qty-btn" data-action="add">+</button>
+                </div>
+                <div class="quick-qty">
+                    <button class="quick-btn" data-qty="1000">1,000</button>
+                    <button class="quick-btn" data-qty="5000">5,000</button>
+                    <button class="quick-btn" data-qty="10000">10,000</button>
+                </div>
+            </div>
+
+            <div class="requirements-section">
+                <h4>Total Requirements</h4>
+                <div class="requirement-card lp-requirement">
+                    <div class="req-icon">LP</div>
+                    <div class="req-info">
+                        <span class="req-label">Loyalty Points</span>
+                        <span class="req-value" id="total-lp">0</span>
+                    </div>
+                </div>
+
+                <div class="requirement-card isk-requirement">
+                    <div class="req-icon">ISK</div>
+                    <div class="req-info">
+                        <span class="req-label">ISK Cost</span>
+                        <span class="req-value" id="total-isk">0</span>
+                    </div>
+                </div>
+
+                <div class="required-items" id="required-items">
+                    <!-- Required items will be dynamically added here -->
+                </div>
+            </div>
+
+            <div class="market-analysis">
+                <h4>Market Analysis</h4>
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <span class="analysis-label">Sell Price</span>
+                        <span class="analysis-value" id="sell-price">Loading...</span>
+                    </div>
+                    <div class="analysis-card">
+                        <span class="analysis-label">Buy Price</span>
+                        <span class="analysis-value" id="buy-price">Loading...</span>
+                    </div>
+                    <div class="analysis-card">
+                        <span class="analysis-label">Total Revenue</span>
+                        <span class="analysis-value success" id="total-revenue">0 ISK</span>
+                    </div>
+                    <div class="analysis-card">
+                        <span class="analysis-label">Total Cost</span>
+                        <span class="analysis-value danger" id="total-cost">0 ISK</span>
+                    </div>
+                    <div class="analysis-card profit-card">
+                        <span class="analysis-label">Estimated Profit</span>
+                        <span class="analysis-value" id="profit-value">0 ISK</span>
+                        <div id="profit-breakdown"></div>
+                    </div>
+                    <div class="analysis-card">
+                        <span class="analysis-label">ISK per LP</span>
+                        <span class="analysis-value" id="isk-per-lp">0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Market Data Panel -->
+        <section class="market-section" id="market-section">
+            <div class="section-header">
+                <h2>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke-width="2"/>
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke-width="2"/>
+                    </svg>
+                    Market Data Browser
+                </h2>
+                <div class="filters">
+                    <select id="region-select" class="filter-select">
+                        <option value="10000002">The Forge (Jita)</option>
+                        <option value="10000043">Domain (Amarr)</option>
+                        <option value="10000032">Sinq Laison (Dodixie)</option>
+                        <option value="10000030">Heimatar (Rens)</option>
+                        <option value="10000042">Metropolis (Hek)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Market Mode Tabs -->
+            <div class="market-mode-tabs">
+                <button class="mode-tab-btn active" data-mode="lp-item">LP Store Item</button>
+                <button class="mode-tab-btn" data-mode="general-search">General Market Search</button>
+            </div>
+
+            <!-- LP Item Market View -->
+            <div class="market-mode-content active" id="lp-item-mode">
+                <div class="market-content">
+                    <div class="market-placeholder">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                            <path d="M12 6v6l4 2" stroke-width="2"/>
+                        </svg>
+                        <p>Select an item from LP Store to view market data</p>
+                    </div>
+
+                    <div class="market-data-view" id="market-data-view" style="display: none;">
+                        <div class="market-header">
+                            <img id="market-item-image" src="" alt="">
+                            <div>
+                                <h3 id="market-item-name"></h3>
+                                <span id="market-item-type"></span>
+                            </div>
+                        </div>
+
+                        <div class="market-tabs">
+                            <button class="tab-btn active" data-tab="sell-orders">Sell Orders</button>
+                            <button class="tab-btn" data-tab="buy-orders">Buy Orders</button>
+                            <button class="tab-btn" data-tab="history">Price History</button>
+                        </div>
+
+                        <div class="tab-content active" id="sell-orders">
+                            <div class="orders-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Price</th>
+                                            <th>Volume</th>
+                                            <th>Location</th>
+                                            <th>Jumps</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sell-orders-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="buy-orders">
+                            <div class="orders-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Price</th>
+                                            <th>Volume</th>
+                                            <th>Location</th>
+                                            <th>Jumps</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="buy-orders-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="history">
+                            <div class="history-stats">
+                                <div class="stat">
+                                    <span>Average Price (7d)</span>
+                                    <strong id="avg-price-7d">-</strong>
+                                </div>
+                                <div class="stat">
+                                    <span>Average Volume (7d)</span>
+                                    <strong id="avg-volume-7d">-</strong>
+                                </div>
+                                <div class="stat">
+                                    <span>Highest Price</span>
+                                    <strong id="highest-price">-</strong>
+                                </div>
+                                <div class="stat">
+                                    <span>Lowest Price</span>
+                                    <strong id="lowest-price">-</strong>
+                                </div>
+                            </div>
+                            <div class="chart-container" id="price-chart">
+                                <!-- Price chart will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Market Search View -->
+            <div class="market-mode-content" id="general-search-mode">
+                <div class="general-search-panel">
+                    <div class="search-controls">
+                        <input type="text" id="market-search-input" class="search-input" placeholder="Search items by name... (e.g., Tritanium, PLEX, Raven)">
+                        <button id="market-search-btn" class="search-btn">Search</button>
+                    </div>
+                    
+                    <div id="search-results" class="search-results">
+                        <div class="search-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width: 64px; height: 64px; opacity: 0.3; margin-bottom: 1rem;">
+                                <circle cx="11" cy="11" r="8" stroke-width="2"/>
+                                <path d="m21 21-4.35-4.35" stroke-width="2"/>
+                            </svg>
+                            <p>Search for any item to view market data</p>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Ships, modules, resources, blueprints, and more</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="eve-lp-script.js"></script>
+</body>
+</html>

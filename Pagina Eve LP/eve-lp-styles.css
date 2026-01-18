@@ -1,0 +1,1670 @@
+:root {
+    /* EVE Online Color Palette */
+    --eve-primary: #00d9ff;
+    --eve-secondary: #00a8cc;
+    --eve-accent: #0066ff;
+    --eve-success: #00ff88;
+    --eve-warning: #ffaa00;
+    --eve-danger: #ff3366;
+    
+    /* Dark Theme */
+    --bg-dark: #0a0e14;
+    --bg-darker: #050810;
+    --bg-panel: #0f1419;
+    --bg-card: #141922;
+    --bg-hover: #1a1f2e;
+    
+    /* Borders & Lines */
+    --border-color: #1e2433;
+    --border-accent: #2a3344;
+    
+    /* Text */
+    --text-primary: #e0e6ed;
+    --text-secondary: #8b92a0;
+    --text-muted: #5a6170;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated Grid Background */
+.background-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    z-index: -1;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* Header */
+.main-header {
+    background: linear-gradient(135deg, var(--bg-panel) 0%, var(--bg-darker) 100%);
+    border-bottom: 2px solid var(--eve-primary);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.header-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background: var(--bg-hover);
+    border-color: var(--eve-primary);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    border-color: var(--eve-primary);
+    color: var(--bg-darker);
+}
+
+.icon-sm {
+    width: 18px;
+    height: 18px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.eve-logo {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.eve-logo::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--bg-darker);
+    border-radius: 50%;
+}
+
+.logo-section h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--eve-primary);
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-left: 1rem;
+}
+
+.header-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--eve-primary);
+    margin-top: 0.25rem;
+}
+
+/* Main Container */
+.main-container {
+    max-width: 1800px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    grid-template-rows: auto 1fr;
+    gap: 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* Ensure visibility */
+.lp-store-section,
+.calculator-panel,
+.market-section {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.section-header .icon {
+    width: 28px;
+    height: 28px;
+    stroke: var(--eve-primary);
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+}
+
+.search-input {
+    padding: 0.6rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    min-width: 250px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--eve-primary);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+}
+
+.filter-select {
+    padding: 0.6rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--eve-primary);
+}
+
+/* LP Store Section */
+.lp-store-section {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Loading State */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 14, 20, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    color: var(--text-secondary);
+}
+
+.loading-subtext {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--eve-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Offer Cards */
+.offer-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.offer-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--eve-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.offer-card.selected {
+    border-color: var(--eve-primary);
+    box-shadow: 0 0 0 2px var(--eve-primary);
+}
+
+.offer-image {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, var(--bg-darker), var(--bg-panel));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.offer-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, transparent 0%, var(--bg-darker) 100%);
+}
+
+.offer-image img {
+    width: 128px;
+    height: 128px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.offer-content {
+    padding: 1rem;
+}
+
+.offer-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.offer-type {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.offer-costs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: var(--bg-panel);
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.cost-label {
+    color: var(--text-secondary);
+}
+
+.cost-value {
+    font-weight: 600;
+}
+
+.cost-value.lp {
+    color: var(--eve-primary);
+}
+
+.cost-value.isk {
+    color: var(--eve-warning);
+}
+
+.profit-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, var(--eve-success), #00cc77);
+    color: var(--bg-darker);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+
+.profit-badge.negative {
+    background: linear-gradient(135deg, var(--eve-danger), #cc0044);
+    color: white;
+}
+
+/* Calculator Panel */
+.calculator-panel {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    position: sticky;
+    top: 120px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h3 {
+    font-size: 1.2rem;
+    color: var(--eve-primary);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background: var(--bg-hover);
+    color: var(--eve-danger);
+}
+
+.selected-item {
+    margin-bottom: 1.5rem;
+}
+
+.item-preview {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.item-preview img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.item-details h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.item-type {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Quantity Section */
+.quantity-section {
+    margin-bottom: 1.5rem;
+}
+
+.quantity-section label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quantity-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.qty-btn {
+    flex: 0 0 48px;
+    height: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--eve-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.qty-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--eve-primary);
+}
+
+#quantity-input {
+    flex: 1;
+    height: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+#quantity-input:focus {
+    outline: none;
+    border-color: var(--eve-primary);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+}
+
+.quick-qty {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.quick-btn {
+    flex: 1;
+    padding: 0.5rem;
+    background: var(--bg-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-btn:hover {
+    background: var(--bg-card);
+    border-color: var(--eve-primary);
+    color: var(--eve-primary);
+}
+
+/* Requirements */
+.requirements-section {
+    margin-bottom: 1.5rem;
+}
+
+.requirements-section h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.requirement-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.req-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.lp-requirement .req-icon {
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    color: var(--bg-darker);
+}
+
+.isk-requirement .req-icon {
+    background: linear-gradient(135deg, var(--eve-warning), #cc8800);
+    color: var(--bg-darker);
+}
+
+.req-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.req-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.req-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 0.25rem;
+}
+
+.required-items {
+    margin-top: 1rem;
+}
+
+.required-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.required-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.required-item-info {
+    flex: 1;
+}
+
+.required-item-name {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.required-item-qty {
+    font-size: 0.75rem;
+    color: var(--eve-primary);
+    font-weight: 600;
+    display: block;
+}
+
+.required-item-price {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.15rem;
+}
+
+/* Market Analysis */
+.market-analysis h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.analysis-card {
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.analysis-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.analysis-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.analysis-value.success {
+    color: var(--eve-success);
+}
+
+.analysis-value.danger {
+    color: var(--eve-danger);
+}
+
+.profit-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 217, 255, 0.1));
+    border-color: var(--eve-success);
+}
+
+.profit-card .analysis-value {
+    font-size: 1.3rem;
+    color: var(--eve-success);
+}
+
+.profit-card.negative {
+    background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(255, 0, 68, 0.1));
+    border-color: var(--eve-danger);
+}
+
+.profit-card.negative .analysis-value {
+    color: var(--eve-danger);
+}
+
+/* Market Section */
+.market-section {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+/* Market Mode Tabs */
+.market-mode-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mode-tab-btn {
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode-tab-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.mode-tab-btn.active {
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    color: var(--bg-darker);
+    border-color: var(--eve-primary);
+    font-weight: 600;
+}
+
+.market-mode-content {
+    display: none;
+}
+
+.market-mode-content.active {
+    display: block;
+}
+
+/* General Search Panel */
+.general-search-panel {
+    min-height: 400px;
+}
+
+.search-controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-controls .search-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-btn {
+    padding: 0.6rem 2rem;
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    border: none;
+    border-radius: 6px;
+    color: var(--bg-darker);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 217, 255, 0.4);
+}
+
+.search-btn:active {
+    transform: translateY(0);
+}
+
+.search-results {
+    min-height: 300px;
+}
+
+.search-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.search-result-item {
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.search-result-item:hover {
+    background: var(--bg-hover);
+    border-color: var(--eve-primary);
+    transform: translateY(-2px);
+}
+
+.search-result-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.search-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-name {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-type {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.market-content {
+    min-height: 400px;
+}
+
+.market-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.placeholder-icon {
+    width: 64px;
+    height: 64px;
+    stroke: var(--text-muted);
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.market-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.market-header img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.market-header h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.market-header span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Tabs */
+.market-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    padding: 0.75rem 1rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--eve-primary);
+    border-bottom-color: var(--eve-primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Orders Table */
+.orders-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--bg-darker);
+}
+
+th {
+    padding: 0.75rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+tr:hover {
+    background: var(--bg-hover);
+}
+
+.price-cell {
+    color: var(--eve-primary);
+    font-weight: 600;
+}
+
+.volume-cell {
+    color: var(--text-primary);
+}
+
+.location-cell {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.jumps-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* History Stats */
+.history-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.history-stats .stat {
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.history-stats .stat span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.history-stats .stat strong {
+    font-size: 1.1rem;
+    color: var(--eve-primary);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--eve-primary);
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+    
+    .lp-store-section {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    
+    .calculator-panel {
+        grid-column: 1;
+        grid-row: 1;
+        position: relative;
+        max-height: none;
+        top: 0;
+    }
+    
+    .market-section {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .header-stats {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== ADVANCED MARKET BROWSER ===== */
+
+.advanced-market-section {
+    max-width: 1800px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.market-placeholder-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.market-search-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.search-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.search-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* Loading spinner */
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--eve-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.autocomplete-wrapper {
+    position: relative;
+}
+
+.autocomplete-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--eve-primary);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: var(--shadow-md);
+}
+
+.autocomplete-results.active {
+    display: block;
+}
+
+.autocomplete-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background: var(--bg-hover);
+}
+
+.autocomplete-item img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.autocomplete-item-info {
+    flex: 1;
+}
+
+.autocomplete-item-name {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    display: block;
+}
+
+.autocomplete-item-type {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Selected Item Display */
+.selected-item-display {
+    margin-top: 1rem;
+}
+
+.item-header-section {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.item-large-icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: var(--bg-darker);
+    padding: 0.5rem;
+}
+
+.item-info-section {
+    flex: 1;
+}
+
+.item-info-section h3 {
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.item-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    color: var(--bg-darker);
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.item-description {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-top: 0.5rem;
+    max-width: 800px;
+    display: none; /* Hide description to save space */
+}
+
+/* Market Stats Grid */
+.market-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card {
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--eve-primary);
+}
+
+.stat-card.highlight {
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 168, 204, 0.1));
+    border-color: var(--eve-primary);
+}
+
+.stat-card .stat-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.stat-card .stat-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-card .stat-value.sell {
+    color: var(--eve-danger);
+}
+
+.stat-card .stat-value.buy {
+    color: var(--eve-success);
+}
+
+.stat-card .stat-value.margin {
+    color: var(--eve-primary);
+}
+
+/* Security Filters */
+.security-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: var(--bg-darker);
+    border-radius: 6px;
+}
+
+.security-btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.security-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.security-btn.active {
+    background: linear-gradient(135deg, var(--eve-primary), var(--eve-accent));
+    color: var(--bg-darker);
+    border-color: var(--eve-primary);
+}
+
+/* Orders Section */
+.orders-section {
+    margin-bottom: 1rem;
+}
+
+.orders-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.icon-sm {
+    width: 18px;
+    height: 18px;
+    stroke: var(--eve-primary);
+}
+
+.advanced-orders-table {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.advanced-orders-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.advanced-orders-table thead {
+    background: var(--bg-darker);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.advanced-orders-table th {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.advanced-orders-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 1.5rem;
+}
+
+.advanced-orders-table th.sortable:hover {
+    color: var(--eve-primary);
+}
+
+.advanced-orders-table th.active {
+    color: var(--eve-primary);
+}
+
+.sort-arrow {
+    position: absolute;
+    right: 0.5rem;
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+}
+
+.advanced-orders-table th.sort-desc .sort-arrow {
+    transform: rotate(180deg);
+}
+
+.advanced-orders-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.advanced-orders-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.advanced-orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 3rem !important;
+    font-style: italic;
+}
+
+.quantity-cell {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.price-cell {
+    color: var(--eve-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.location-cell {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.security-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.security-high {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--eve-success);
+}
+
+.security-low {
+    background: rgba(255, 170, 0, 0.2);
+    color: var(--eve-warning);
+}
+
+.security-null {
+    background: rgba(255, 51, 102, 0.2);
+    color: var(--eve-danger);
+}
+
+.expires-cell {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.jumps-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background: var(--bg-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--eve-primary);
+}
+
+/* Related Items Sidebar */
+.related-items-sidebar {
+    position: fixed;
+    right: 2rem;
+    top: 150px;
+    width: 250px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.related-items-sidebar h5 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.related-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.related-item {
+    padding: 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.related-item:hover {
+    background: var(--bg-hover);
+    border-color: var(--eve-primary);
+    transform: translateX(4px);
+}
+
+.related-item img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.related-item-name {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
